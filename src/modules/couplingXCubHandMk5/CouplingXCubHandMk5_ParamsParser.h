@@ -8,7 +8,7 @@
 // This is an automatically generated file. Please do not edit it.
 // It will be re-generated if the cmake flag ALLOW_DEVICE_PARAM_PARSER_GERNERATION is ON.
 
-// Generated on: Wed Jun 18 14:16:07 2025
+// Generated on: Fri Oct  9 12:05:34 2026
 
 
 #ifndef COUPLINGXCUBHANDMK5_PARAMSPARSER_H
