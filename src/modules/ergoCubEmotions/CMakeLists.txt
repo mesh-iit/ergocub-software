@@ -7,7 +7,7 @@
 project(ergoCubEmotions)
 cmake_minimum_required(VERSION 3.12)
 
-find_package(OpenCV REQUIRED)
+find_package(OpenCV REQUIRED COMPONENTS core highgui imgcodecs imgproc videoio)
 
 if(OpenCV_VERSION VERSION_LESS 4.2.0)
   message(FATAL_ERROR "OpenCV 4.2.0 or newer is required, found ${OpenCV_VERSION}")
@@ -19,6 +19,7 @@ yarp_add_idl(IDL_GEN_FILES idl.thrift)
 source_group("IDL Files" FILES idl.thrift)
 source_group("DOC Files" FILES ${doc_files})
 add_executable(${PROJECT_NAME} ergoCubEmotions.cpp ergoCubEmotions.h main.cpp idl.thrift ${IDL_GEN_FILES} ${doc_files})
+target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_17)
 
 install(DIRECTORY expressions DESTINATION ${YARP_CONTEXTS_INSTALL_DIR}/${PROJECT_NAME})
 
@@ -26,7 +27,5 @@ install(DIRECTORY expressions DESTINATION ${YARP_CONTEXTS_INSTALL_DIR}/${PROJECT
 target_link_libraries(${PROJECT_NAME} YARP::YARP_os
                                       YARP::YARP_dev
                                       YARP::YARP_init
-                                      opencv_core
-                                      opencv_highgui
-                                      opencv_videoio)
+                                      ${OpenCV_LIBS})
 install(TARGETS ${PROJECT_NAME} DESTINATION bin)
